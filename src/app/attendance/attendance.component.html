@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <h3>Attendance by Date</h3>
+  <div class="mb-3">
+    <label>Select Date:</label>
+    <input type="date" [(ngModel)]="selectedDate" (change)="loadAttendance()" class="form-control" />
+  </div>
+
+  <table class="table table-bordered" *ngIf="selectedDate">
+    <thead>
+      <tr>
+        <th>Employee Name</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees" (click)="selectEmployee(emp)" style="cursor:pointer">
+        <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+<td>
+  <ng-container *ngIf="emp.id !== undefined && attendances[emp.id]">
+    <span [class.text-success]="attendances[emp.id].present" [class.text-danger]="!attendances[emp.id].present">
+      {{ attendances[emp.id].present ? 'Present' : 'Absent' }}
+    </span>
+  </ng-container>
+  <ng-container *ngIf="emp.id === undefined || !attendances[emp.id]">
+    Not Marked
+  </ng-container>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Mark Attendance Modal/Section -->
+  <div *ngIf="selectedEmployee" class="modal-backdrop show" style="z-index: 1040;"></div>
+  <div *ngIf="selectedEmployee" class="modal d-block" tabindex="-1" style="z-index: 1050;">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Mark Attendance</h5>
+          <button type="button" class="btn-close" (click)="selectedEmployee = null"></button>
+        </div>
+        <div class="modal-body">
+          <p>Employee: <strong>{{ selectedEmployee.firstName }} {{ selectedEmployee.lastName }}</strong></p>
+          <p>Date: <strong>{{ selectedDate }}</strong></p>
+          <button class="btn btn-success me-2" (click)="markAttendance(true)">Present</button>
+          <button class="btn btn-danger" (click)="markAttendance(false)">Absent</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

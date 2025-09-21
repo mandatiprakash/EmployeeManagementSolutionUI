@@ -1,0 +1,73 @@
+<div class="container mt-4" style="max-width:900px">
+  <h3>Employees</h3>
+  <div class="mb-3">
+    <button class="btn btn-success" (click)="add()" *ngIf="!showForm">Add Employee</button>
+  </div>
+
+  <form *ngIf="showForm" (ngSubmit)="save()" class="row g-2 align-items-end mb-4">
+    <div class="col-md-2">
+      <input class="form-control" [(ngModel)]="form.firstName" name="firstName" placeholder="First name *" required />
+    </div>
+    <div class="col-md-2">
+      <input class="form-control" [(ngModel)]="form.lastName" name="lastName" placeholder="Last name" />
+    </div>
+    <div class="col-md-2">
+      <input class="form-control" [(ngModel)]="form.email" name="email" placeholder="Email *" required />
+    </div>
+    <div class="col-md-2">
+      <input class="form-control" [(ngModel)]="form.phone" name="phone" placeholder="Phone" />
+    </div>
+    <div class="col-md-2">
+      <input class="form-control" [(ngModel)]="form.dateOfBirth" name="dateOfBirth" type="date" placeholder="DOB" />
+    </div>
+    <div class="col-md-2">
+      <input class="form-control" [(ngModel)]="form.dateOfJoining" name="dateOfJoining" type="date" placeholder="Joining" />
+    </div>
+    <div class="col-md-2">
+      <input class="form-control" [(ngModel)]="form.salary" name="salary" type="number" placeholder="Salary" />
+    </div>
+    <div class="col-md-2">
+      <input class="form-control" [(ngModel)]="form.departmentId" name="departmentId" type="number" placeholder="Dept ID" />
+    </div>
+    <div >
+    <div class="col-md-2">
+      <button class="btn btn-primary w-100" type="submit">{{ editingId ? 'Update' : 'Save' }}</button>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-secondary w-100" type="button" (click)="reset()">Cancel</button>
+    </div>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-striped" *ngIf="!showForm">
+    <thead>
+      <tr>
+        <th>First</th>
+        <th>Last</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>DOB</th>
+        <th>Joining</th>
+        <th>Salary</th>
+        <th>Dept</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.firstName }}</td>
+        <td>{{ emp.lastName }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.phone }}</td>
+        <td>{{ emp.dateOfBirth | date }}</td>
+        <td>{{ emp.dateOfJoining | date }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>{{ emp.departmentId }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="edit(emp)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="delete(emp)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

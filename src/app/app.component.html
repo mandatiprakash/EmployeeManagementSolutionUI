@@ -1,0 +1,16 @@
+<!-- <div *ngIf="!isLoggedIn" class="card p-4" style="max-width:400px">
+  <h3>Login</h3>
+  <form (ngSubmit)="login()">
+    <div class="mb-2">
+      <input [(ngModel)]="username" name="username" class="form-control" placeholder="username" required />
+    </div>
+    <div class="mb-2">
+      <input [(ngModel)]="password" name="password" type="password" class="form-control" placeholder="password" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Login</button>
+    <div class="text-danger mt-2" *ngIf="error">{{ error }}</div>
+  </form>
+</div> -->
+
+<!-- Dashboard (or any route) will render here -->
+<router-outlet></router-outlet>
